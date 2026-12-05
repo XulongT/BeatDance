@@ -69,7 +69,13 @@ nohup python train.py --exp_name=BeatDance --videos_dir=./data/Music-Dance --bat
 
 ## Evaluation
 
-In the testing code, we provide two testing scripts: '[test.py](https://github.com/XulongT/BeatDance/blob/main/test.py)' for non-QB-Norm versions, and '[test_qb_norm.py](https://github.com/XulongT/BeatDance/blob/main/test_qb_norm.py)' for QB-Norm versions. In 'test_qb_norm.py', you can adjust the 'mode' parameter to select the QB-Norm calculation mode. 
+Use [`test.py`](test.py) for standard evaluation and [`test_qb_norm.py`](test_qb_norm.py)
+for QB-Norm. In the QB-Norm examples, `--qbnorm_mode train` selects the training
+split as the query bank. Retrieval metrics are evaluated on the test split.
+
+With `--exp_name=BeatDance`, `--load_epoch -1` loads
+`outputs/BeatDance/model_best.pth`. A positive epoch loads
+`checkpoint-epoch<epoch>.pth` in that same experiment directory.
 
 ### 1. Common Mode
 
